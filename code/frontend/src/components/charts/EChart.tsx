@@ -1,0 +1,58 @@
+import { useEffect, useRef } from 'react'
+import * as echarts from 'echarts/core'
+import type { EChartsCoreOption } from 'echarts/core'
+import { PieChart, LineChart, BarChart, FunnelChart } from 'echarts/charts'
+import {
+  TooltipComponent,
+  LegendComponent,
+  GridComponent,
+  TitleComponent,
+  GraphicComponent,
+} from 'echarts/components'
+import { CanvasRenderer } from 'echarts/renderers'
+import langZH from 'echarts/i18n/langZH-obj'
+
+// 注册中文 locale
+echarts.registerLocale('ZH', langZH as Parameters<typeof echarts.registerLocale>[1])
+
+// 按需注册，控制打包体积
+echarts.use([
+  PieChart,
+  LineChart,
+  BarChart,
+  FunnelChart,
+  TooltipComponent,
+  LegendComponent,
+  GridComponent,
+  TitleComponent,
+  GraphicComponent,
+  CanvasRenderer,
+])
+
+interface EChartProps {
+  option: EChartsCoreOption
+  height?: number
+  className?: string
+}
+
+/**
+ * 通用 ECharts 包装器：负责 init / setOption / resize / dispose
+ */
+export default function EChart({ option, height = 320, className }: EChartProps) {
+  const ref = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const chart = echarts.init(el, undefined, { locale: 'ZH' })
+    chart.setOption(option)
+    const observer = new ResizeObserver(() => chart.resize())
+    observer.observe(el)
+    return () => {
+      observer.disconnect()
+      chart.dispose()
+    }
+  }, [option])
+
+  return <div ref={ref} className={className} style={{ height, width: '100%' }} />
+}

@@ -1,0 +1,20 @@
+# ===== 前端 =====
+code/frontend/node_modules/
+code/frontend/dist/
+code/frontend/.vite/
+
+# ===== 后端 =====
+code/backend/target/
+# 本地数据库密码配置（禁止上传）
+code/backend/src/main/resources/application-local.yml
+
+# ===== 系统 / 编辑器 =====
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/
+*.log
+
+# ===== 临时文件 =====
+*.tmp
