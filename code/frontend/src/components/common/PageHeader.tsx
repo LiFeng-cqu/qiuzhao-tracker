@@ -6,7 +6,7 @@ interface Props {
   extra?: React.ReactNode
 }
 
-/** 页面标题区 */
+/** 页面标题区：大标题 + 副标题 + 操作区 */
 export default function PageHeader({ title, subtitle, extra }: Props) {
   return (
     <div
@@ -20,10 +20,14 @@ export default function PageHeader({ title, subtitle, extra }: Props) {
       }}
     >
       <div>
-        <Typography.Title level={4} style={{ margin: 0 }}>
+        <Typography.Title level={3} style={{ margin: 0, fontSize: 22 }}>
           {title}
         </Typography.Title>
-        {subtitle && <Typography.Text type="secondary">{subtitle}</Typography.Text>}
+        {subtitle && (
+          <Typography.Text type="secondary" style={{ display: 'block', marginTop: 4 }}>
+            {subtitle}
+          </Typography.Text>
+        )}
       </div>
       {extra && <Space>{extra}</Space>}
     </div>

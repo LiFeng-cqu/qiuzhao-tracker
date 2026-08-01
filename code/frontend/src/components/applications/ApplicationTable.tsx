@@ -27,9 +27,28 @@ export default function ApplicationTable({
       dataIndex: 'company',
       width: 180,
       render: (_, app) => (
-        <Typography.Link onClick={() => onView(app)} style={{ fontWeight: 500 }}>
-          {app.company}
-        </Typography.Link>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <div
+            style={{
+              width: 26,
+              height: 26,
+              borderRadius: 8,
+              flexShrink: 0,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontSize: 12,
+              fontWeight: 700,
+              color: '#fff',
+              background: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
+            }}
+          >
+            {app.company.slice(0, 1)}
+          </div>
+          <Typography.Link onClick={() => onView(app)} style={{ fontWeight: 500 }}>
+            {app.company}
+          </Typography.Link>
+        </div>
       ),
     },
     {

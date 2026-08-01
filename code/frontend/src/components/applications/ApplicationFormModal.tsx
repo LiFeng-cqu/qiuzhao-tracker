@@ -66,6 +66,8 @@ export default function ApplicationFormModal({
       okText="保存"
       cancelText="取消"
       destroyOnHidden
+      width={640}
+      centered
     >
       <Form<FormValues>
         form={form}

@@ -7,6 +7,7 @@ import {
 import {
   MAIN_CHAIN,
   NEXT_STATUS_MAP,
+  STATUS_COLOR,
   STATUS_LABEL,
   STATUS_ORDER,
   TERMINAL_STATUSES,
@@ -70,7 +71,7 @@ export default function StatusFlow({ status, statusDates, onChange, busy }: Prop
               <Button
                 size="small"
                 icon={<CheckCircleOutlined />}
-                style={{ color: '#0ca30c', borderColor: '#0ca30c' }}
+                style={{ color: STATUS_COLOR.offer, borderColor: STATUS_COLOR.offer }}
                 loading={busy}
                 onClick={() => onChange('offer')}
               >

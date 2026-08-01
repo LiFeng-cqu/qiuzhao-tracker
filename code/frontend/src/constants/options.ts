@@ -16,5 +16,15 @@ export const CHANNEL_OPTIONS = [
 /** 面试轮次 */
 export const ROUND_OPTIONS = ['一面', '二面', '三面', 'HR面', '笔试', '加面']
 
+/** 面试轮次颜色（面试笔记标签用） */
+export const ROUND_COLOR: Record<string, string> = {
+  一面: '#6366f1',
+  二面: '#8b5cf6',
+  三面: '#a855f7',
+  'HR面': '#f59e0b',
+  笔试: '#0ea5e9',
+  加面: '#10b981',
+}
+
 /** 自评选项 */
 export const RATING_OPTIONS = [1, 2, 3, 4, 5]

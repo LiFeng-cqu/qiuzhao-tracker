@@ -1,7 +1,7 @@
-import { Divider, Empty, Tag, Typography } from 'antd'
+import { Divider, Empty, Typography } from 'antd'
 import { useNavigate } from 'react-router'
 import { formatDate } from '../../utils/date'
-import { STATUS_LABEL } from '../../constants/status'
+import StatusBadge from '../layout/StatusBadge'
 import type { Application } from '../../types'
 
 interface Props {
@@ -23,30 +23,51 @@ export default function RecentTimeline({ applications }: Props) {
     <div>
       {recent.map((app, index) => (
         <div key={app.id}>
-          {index > 0 && <Divider style={{ margin: '8px 0' }} />}
+          {index > 0 && <Divider style={{ margin: '10px 0' }} />}
           <div
+            className="hover-row"
             onClick={() => navigate(`/applications/${app.id}`)}
             style={{
               display: 'flex',
-              justifyContent: 'space-between',
               alignItems: 'center',
               gap: 12,
-              padding: '4px 0',
+              padding: '8px 10px',
+              margin: '0 -10px',
+              borderRadius: 10,
               cursor: 'pointer',
             }}
           >
+            <div
+              style={{
+                width: 34,
+                height: 34,
+                borderRadius: 10,
+                flexShrink: 0,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontSize: 14,
+                fontWeight: 700,
+                color: '#fff',
+                background: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
+              }}
+            >
+              {app.company.slice(0, 1)}
+            </div>
             <div style={{ flex: 1, minWidth: 0 }}>
-              <Typography.Text strong>{app.company}</Typography.Text>
-              <Typography.Text type="secondary" style={{ fontWeight: 400, marginLeft: 8 }}>
-                {app.position}
-              </Typography.Text>
-              <div style={{ fontSize: 12, color: 'rgba(0,0,0,0.45)' }}>
+              <div style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}>
+                <Typography.Text strong style={{ fontSize: 14 }}>
+                  {app.company}
+                </Typography.Text>
+                <Typography.Text type="secondary" style={{ fontSize: 13 }}>
+                  {app.position}
+                </Typography.Text>
+              </div>
+              <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginTop: 2 }}>
                 {formatDate(app.updatedAt)}
               </div>
             </div>
-            <Tag color="blue" style={{ flexShrink: 0 }}>
-              {STATUS_LABEL[app.status] ?? app.status}
-            </Tag>
+            <StatusBadge status={app.status} size="small" />
           </div>
         </div>
       ))}

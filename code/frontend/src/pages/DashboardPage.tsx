@@ -30,19 +30,19 @@ export default function DashboardPage() {
         <>
           <Row gutter={[16, 16]} style={{ marginBottom: 16 }}>
             <Col xs={12} sm={12} md={8} lg={4}>
-              <StatCard title="投递总数" value={summary?.total ?? 0} color="#1677ff" icon={<RocketOutlined />} />
+              <StatCard title="投递总数" value={summary?.total ?? 0} color="#6366f1" icon={<RocketOutlined />} />
             </Col>
             <Col xs={12} sm={12} md={8} lg={4}>
-              <StatCard title="进行中" value={summary?.inProgress ?? 0} color="#13c2c2" icon={<ClockCircleOutlined />} />
+              <StatCard title="进行中" value={summary?.inProgress ?? 0} color="#0ea5e9" icon={<ClockCircleOutlined />} />
             </Col>
             <Col xs={12} sm={12} md={8} lg={4}>
-              <StatCard title="Offer" value={summary?.offer ?? 0} color="#0ca30c" icon={<CheckCircleOutlined />} />
+              <StatCard title="Offer" value={summary?.offer ?? 0} color="#10b981" icon={<CheckCircleOutlined />} />
             </Col>
             <Col xs={12} sm={12} md={8} lg={4}>
-              <StatCard title="已拒绝" value={summary?.rejected ?? 0} color="#d03b3b" icon={<CloseCircleOutlined />} />
+              <StatCard title="已拒绝" value={summary?.rejected ?? 0} color="#ef4444" icon={<CloseCircleOutlined />} />
             </Col>
             <Col xs={24} sm={24} md={8} lg={8}>
-              <StatCard title="Offer 通过率" value={summary?.offerRate ?? 0} suffix="%" color="#722ed1" icon={<PercentageOutlined />} />
+              <StatCard title="Offer 通过率" value={summary?.offerRate ?? 0} suffix="%" color="#8b5cf6" icon={<PercentageOutlined />} />
             </Col>
           </Row>
 

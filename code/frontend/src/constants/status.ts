@@ -44,16 +44,16 @@ export const TERMINAL_STATUSES: ApplicationStatus[] = ['offer', 'rejected', 'clo
 
 /** 状态颜色（状态徽章用：颜色 + 图标 + 文案三件套） */
 export const STATUS_COLOR: Record<ApplicationStatus, string> = {
-  draft: '#8c8c8c',
-  applied: '#1677ff',
-  written_test: '#13c2c2',
-  one_screen: '#722ed1',
-  second_screen: '#9254de',
-  third_screen: '#b37feb',
-  hr: '#faad14',
-  offer: '#0ca30c',
-  rejected: '#d03b3b',
-  closed: '#595959',
+  draft: '#94a3b8',
+  applied: '#6366f1',
+  written_test: '#0ea5e9',
+  one_screen: '#8b5cf6',
+  second_screen: '#a78bfa',
+  third_screen: '#c4b5fd',
+  hr: '#f59e0b',
+  offer: '#10b981',
+  rejected: '#ef4444',
+  closed: '#64748b',
 }
 
 /** 主链上各状态可推进的下一状态（步骤条推荐按钮） */

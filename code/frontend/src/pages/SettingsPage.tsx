@@ -182,7 +182,7 @@ export default function SettingsPage() {
             导出 JSON 备份
           </Button>
         </Space>
-        <div style={{ color: 'rgba(0,0,0,0.45)', fontSize: 13, marginTop: 8 }}>
+        <div style={{ color: 'var(--text-secondary)', fontSize: 13, marginTop: 8 }}>
           Excel 包含「投递记录」和「面试笔记」两个工作表；CSV 可直接用 Excel 打开（UTF-8 带 BOM，中文不乱码）。
         </div>
       </Card>
@@ -201,7 +201,7 @@ export default function SettingsPage() {
             导入 JSON 备份
           </Button>
         </Upload>
-        <div style={{ color: 'rgba(0,0,0,0.45)', fontSize: 13, marginTop: 8 }}>
+        <div style={{ color: 'var(--text-secondary)', fontSize: 13, marginTop: 8 }}>
           导入会新增记录（不清除现有数据），请先确认备份文件来自本系统。
         </div>
       </Card>
@@ -219,7 +219,7 @@ export default function SettingsPage() {
         <Button danger icon={<DeleteOutlined />} onClick={clearAll}>
           清空全部数据
         </Button>
-        <div style={{ color: 'rgba(0,0,0,0.45)', fontSize: 13, marginTop: 8 }}>
+        <div style={{ color: 'var(--text-secondary)', fontSize: 13, marginTop: 8 }}>
           删除所有投递记录与面试笔记，此操作不可恢复。
         </div>
       </Card>

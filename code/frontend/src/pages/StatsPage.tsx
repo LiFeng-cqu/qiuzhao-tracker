@@ -1,5 +1,12 @@
 import { useMemo } from 'react'
 import { Card, Col, Row, Skeleton } from 'antd'
+import {
+  CheckCircleOutlined,
+  ClockCircleOutlined,
+  PercentageOutlined,
+  RocketOutlined,
+} from '@ant-design/icons'
+import * as echarts from 'echarts/core'
 import type { EChartsCoreOption } from 'echarts/core'
 import FunnelChart from '../components/dashboard/FunnelChart'
 import StatCard from '../components/dashboard/StatCard'
@@ -7,6 +14,8 @@ import StatusDonut from '../components/dashboard/StatusDonut'
 import TrendChart from '../components/dashboard/TrendChart'
 import PageHeader from '../components/common/PageHeader'
 import EChart from '../components/charts/EChart'
+import { getChartTheme, tooltipStyle } from '../utils/chartTheme'
+import { useTheme } from '../context/ThemeContext'
 import { useApplications } from '../hooks/useApplications'
 import { useStats } from '../hooks/useStats'
 
@@ -14,33 +23,53 @@ import { useStats } from '../hooks/useStats'
 export default function StatsPage() {
   const { summary, trend, loading } = useStats()
   const { applications } = useApplications()
+  const { mode } = useTheme()
+  const t = getChartTheme(mode)
 
-  // 公司投递数 Top 10（横向条形图）
+  // 公司投递数 Top 10（横向条形图，渐变柱）
   const companyOption = useMemo<EChartsCoreOption>(() => {
     const counts = new Map<string, number>()
     applications.forEach((a) => counts.set(a.company, (counts.get(a.company) ?? 0) + 1))
     const top = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10)
     return {
-      tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-      grid: { left: 20, right: 40, top: 10, bottom: 30, containLabel: true },
-      xAxis: { type: 'value', minInterval: 1 },
+      tooltip: {
+        ...tooltipStyle(t),
+        trigger: 'axis',
+        axisPointer: { type: 'shadow', shadowStyle: { color: t.splitColor } },
+      },
+      grid: { left: 20, right: 44, top: 10, bottom: 30, containLabel: true },
+      xAxis: {
+        type: 'value',
+        minInterval: 1,
+        axisLine: { show: false },
+        axisLabel: { color: t.subTextColor, fontSize: 12 },
+        splitLine: { lineStyle: { color: t.splitColor, type: 'dashed' } },
+      },
       yAxis: {
         type: 'category',
         data: top.map(([name]) => name).reverse(),
-        axisLabel: { width: 100, overflow: 'truncate' },
+        axisLine: { show: false },
+        axisTick: { show: false },
+        axisLabel: { color: t.textColor, fontSize: 12, width: 100, overflow: 'truncate' },
       },
       series: [
         {
           name: '投递数',
           type: 'bar',
           barWidth: 18,
-          itemStyle: { color: '#1677ff', borderRadius: [0, 4, 4, 0] },
-          label: { show: true, position: 'right' },
+          itemStyle: {
+            borderRadius: [0, 6, 6, 0],
+            color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [
+              { offset: 0, color: 'rgba(99, 102, 241, 0.45)' },
+              { offset: 1, color: '#6366f1' },
+            ]),
+          },
+          label: { show: true, position: 'right', color: t.textColor, fontSize: 12 },
           data: top.map(([, n]) => n).reverse(),
         },
       ],
     }
-  }, [applications])
+  }, [applications, t])
 
   return (
     <div>
@@ -52,16 +81,16 @@ export default function StatsPage() {
         <>
           <Row gutter={[16, 16]} style={{ marginBottom: 16 }}>
             <Col xs={12} lg={6}>
-              <StatCard title="投递总数" value={summary?.total ?? 0} color="#1677ff" />
+              <StatCard title="投递总数" value={summary?.total ?? 0} color="#6366f1" icon={<RocketOutlined />} />
             </Col>
             <Col xs={12} lg={6}>
-              <StatCard title="进行中" value={summary?.inProgress ?? 0} color="#13c2c2" />
+              <StatCard title="进行中" value={summary?.inProgress ?? 0} color="#0ea5e9" icon={<ClockCircleOutlined />} />
             </Col>
             <Col xs={12} lg={6}>
-              <StatCard title="Offer" value={summary?.offer ?? 0} color="#0ca30c" />
+              <StatCard title="Offer" value={summary?.offer ?? 0} color="#10b981" icon={<CheckCircleOutlined />} />
             </Col>
             <Col xs={12} lg={6}>
-              <StatCard title="Offer 通过率" value={summary?.offerRate ?? 0} suffix="%" color="#722ed1" />
+              <StatCard title="Offer 通过率" value={summary?.offerRate ?? 0} suffix="%" color="#8b5cf6" icon={<PercentageOutlined />} />
             </Col>
           </Row>
 

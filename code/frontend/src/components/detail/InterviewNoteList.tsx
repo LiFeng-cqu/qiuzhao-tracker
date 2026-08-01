@@ -1,6 +1,7 @@
 import { Button, Divider, Empty, Rate, Space, Tag, Typography } from 'antd'
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons'
 import { formatDate } from '../../utils/date'
+import { ROUND_COLOR } from '../../constants/options'
 import type { InterviewNote } from '../../types'
 
 interface Props {
@@ -22,16 +23,24 @@ export default function InterviewNoteList({ notes, loading, onEdit, onDelete }: 
         <div key={note.id}>
           {index > 0 && <Divider style={{ margin: '12px 0' }} />}
           <div
+            className="hover-row"
             style={{
               display: 'flex',
               justifyContent: 'space-between',
               gap: 12,
-              padding: '4px 0',
+              padding: '8px 10px',
+              margin: '0 -10px',
+              borderRadius: 10,
             }}
           >
             <div style={{ flex: 1, minWidth: 0 }}>
               <Space size={8} wrap style={{ marginBottom: 4 }}>
-                <Tag color="blue">{note.round ?? '未标注轮次'}</Tag>
+                <Tag
+                  color={note.round ? ROUND_COLOR[note.round] ?? '#6366f1' : '#94a3b8'}
+                  style={{ borderRadius: 6 }}
+                >
+                  {note.round ?? '未标注轮次'}
+                </Tag>
                 <Typography.Text type="secondary">{formatDate(note.noteDate)}</Typography.Text>
                 {note.selfRating != null && (
                   <Rate disabled defaultValue={note.selfRating} style={{ fontSize: 12 }} />
@@ -42,7 +51,7 @@ export default function InterviewNoteList({ notes, loading, onEdit, onDelete }: 
                   <Typography.Paragraph style={{ marginBottom: 0 }}>{note.content}</Typography.Paragraph>
                 )}
                 {note.questions && (
-                  <div style={{ fontSize: 13, color: 'rgba(0,0,0,0.55)' }}>
+                  <div style={{ fontSize: 13, color: 'var(--text-secondary)' }}>
                     <Typography.Text strong style={{ display: 'block', marginBottom: 4 }}>
                       问题记录
                     </Typography.Text>
